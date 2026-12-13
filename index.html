@@ -44,7 +44,7 @@ a.card:hover{opacity:.7}
 .meta{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:12px}
 .meta div{white-space:pre-line;color:#fff}
 .meta div+div{color:var(--muted);text-align:right}
-.about{position:absolute;right:90px;top:50%;transform:translateY(-50%);width:380px;max-height:calc(100% - 120px);overflow:hidden}
+.about{position:absolute;right:90px;top:50%;transform:translateY(-50%);width:380px;max-height:calc(100% - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#333 transparent;pointer-events:auto}
 .about section+section{margin-top:2.2em}
 .about h2{font-size:13px;font-weight:400;color:var(--accent);margin:0 0 1em}
 .about p{margin:0 0 1em;text-align:justify}
@@ -57,8 +57,10 @@ a.card:hover{opacity:.7}
 .about .work{display:none}
 @media(max-width:1100px){.about{right:24px;width:320px}}
 @media(max-width:760px){
+ html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+ .ui{position:relative;inset:auto;min-height:100vh;min-height:100svh}
  .list,.tags{display:none}
- .about{left:24px;right:24px;bottom:24px;top:auto;width:auto;transform:none;max-height:calc(100% - 110px);overflow-y:auto;scrollbar-width:none;pointer-events:auto}
+ .about{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;transform:none;max-height:none;overflow:visible;margin:0 24px;padding:45vh 0 48px;padding-top:max(45svh,260px)}
  .about p{text-align:left}
  .about .work{display:block}
  .about .long{display:none}
