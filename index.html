@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kojo Boateng-Sarpong</title>
+<meta name="description" content="Kojo Boateng-Sarpong is a full-stack developer in Kumasi, Ghana, building practical software for real businesses: marketplaces, point-of-sale systems and client websites.">
+<style>
+:root{--accent:#aa88ff;--text:#dddddd;--muted:#8a8a8a;--chip:#1c1c1c;--line:#2a2a2a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#000}
+body{color:var(--text);font:13px/1.35 "SF Mono","Menlo","Consolas","Liberation Mono",monospace;letter-spacing:.02em;text-transform:uppercase;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.ui{position:fixed;inset:0;z-index:1;pointer-events:none}
+.ui a,.list,.tags button{pointer-events:auto}
+a{color:inherit}
+.glow{mix-blend-mode:plus-lighter}
+.brand{position:absolute;top:24px;left:24px;display:flex;gap:14px;align-items:center}
+.brand svg{flex:none}
+.brand b{display:block;font-size:20px;font-weight:400;color:#fff;line-height:1.1}
+.brand small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.counter{position:absolute;top:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0a0a0a;color:#fff;font-size:14px;display:grid;place-items:center}
+.tags{position:absolute;top:120px;left:24px;width:320px;display:flex;flex-wrap:wrap;gap:6px}
+.tags button{all:unset;cursor:pointer;background:var(--chip);padding:5px 9px;font-size:11px;color:#cfcfcf;transition:background .3s,color .3s}
+.tags button:hover{color:#fff}
+.tags button:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.tags button.on{background:#e6e6e6;color:#000}
+.list{position:absolute;top:250px;left:24px;bottom:0;width:320px;overflow-y:auto;scrollbar-width:none;padding-bottom:24px}
+.list::-webkit-scrollbar{display:none}
+.card{display:block;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;transition:opacity .3s}
+.card[hidden]{display:none}
+a.card:hover{opacity:.7}
+.thumb{position:relative;height:160px;border-radius:2px;background:#0a0a0a;overflow:hidden}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.art{position:absolute;inset:0;background:
+ radial-gradient(120% 90% at var(--gx,70%) var(--gy,30%),color-mix(in srgb,var(--c,#aa88ff) 30%,transparent),transparent 60%),
+ repeating-linear-gradient(0deg,#151515 0 1px,transparent 1px 20px),
+ repeating-linear-gradient(90deg,#151515 0 1px,transparent 1px 20px),#0a0a0a}
+.art i{position:absolute;left:14px;bottom:12px;font-style:normal;font-size:22px;color:#fff;line-height:1}
+.art em{position:absolute;right:12px;top:12px;font-style:normal;font-size:10px;color:#000;background:#e6e6e6;padding:3px 6px}
+.art u{position:absolute;left:14px;top:14px;text-decoration:none;font-size:10px;color:var(--muted)}
+.art.soon{background:#050505;border:1px dashed #333}
+.art.soon i{color:var(--muted)}
+.meta{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:12px}
+.meta div{white-space:pre-line;color:#fff}
+.meta div+div{color:var(--muted);text-align:right}
+.about{position:absolute;right:90px;top:50%;transform:translateY(-50%);width:380px;max-height:calc(100% - 120px);overflow:hidden}
+.about section+section{margin-top:2.2em}
+.about h2{font-size:13px;font-weight:400;color:var(--accent);margin:0 0 1em}
+.about p{margin:0 0 1em;text-align:justify}
+.about ul{list-style:inside;margin:0;padding:0}
+.about a{display:block;text-decoration:underline;text-underline-offset:3px;margin:4px 0;transition:opacity .3s}
+.about a:hover{opacity:.7}
+.about .todo{display:block;margin:4px 0;color:var(--muted)}
+.about a.cv{display:inline-block;margin-top:10px;padding:5px 9px;background:#e6e6e6;color:#000;text-decoration:none}
+.about a[href^="mailto"]{overflow-wrap:anywhere}
+.about .work{display:none}
+@media(max-width:1100px){.about{right:24px;width:320px}}
+@media(max-width:760px){
+ .list,.tags{display:none}
+ .about{left:24px;right:24px;bottom:24px;top:auto;width:auto;transform:none;max-height:calc(100% - 110px);overflow-y:auto;scrollbar-width:none;pointer-events:auto}
+ .about p{text-align:left}
+ .about .work{display:block}
+ .about .long{display:none}
+}
+@media(prefers-reduced-motion:reduce){.card,.about a,.tags button{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="ui">
+  <header class="brand glow">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="20" cy="20" r="18.5"/>
+      <path d="M14.5 11.5v17M14.5 21.5 25 11.5M18.6 17.6 25.5 28.5"/>
+      <circle cx="28" cy="20" r="1.4" fill="#fff" stroke="none"/>
+    </svg>
+    <div><b>Kojo Boateng-Sarpong</b><small>Full-stack developer</small></div>
+  </header>
+
+  <div class="counter glow" id="count" title="Projects shown">05</div>
+
+  <nav class="tags glow" id="tags" aria-label="Filter projects"></nav>
+
+  <div class="list" id="list" aria-label="Projects"></div>
+
+  <main class="about glow">
+    <section>
+      <h2>[about]</h2>
+      <p>Full-stack developer and KNUST computer science graduate in Kumasi, Ghana. I build practical, database-driven software for real businesses, from a marketplace with escrow payments and an AI assistant to a POS system in testing at a live shop.</p>
+      <p class="long">A year of IT support at Komfo Anokye Teaching Hospital taught me to build for the people who use it every day. Open to junior developer roles and freelance builds.</p>
+    </section>
+    <section class="long">
+      <h2>[skills]</h2>
+      <ul>
+        <li>TypeScript, React, Next.js</li>
+        <li>Express, PHP, Tailwind</li>
+        <li>PostgreSQL, MySQL, Drizzle</li>
+        <li>AWS Certified Cloud Practitioner</li>
+      </ul>
+    </section>
+    <section class="long">
+      <h2>[exploring]</h2>
+      <ul>
+        <li>Payment and escrow flows</li>
+        <li>AI chat assistants</li>
+        <li>Cloud deploys on AWS</li>
+        <li>Real-time graphics</li>
+      </ul>
+    </section>
+    <section class="work">
+      <h2>[work]</h2>
+      <div id="worklinks"></div>
+    </section>
+    <section>
+      <h2>[connect]</h2>
+      <a href="https://github.com/NKojo3914" target="_blank" rel="noopener">GitHub -&gt; NKojo3914</a>
+      <a href="https://kbc-construction.netlify.app/" target="_blank" rel="noopener">Live work -&gt; KBC Construction</a>
+      <a href="mailto:boatengsarpongkwadwo@gmail.com">Mail -&gt; boatengsarpongkwadwo@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kwadwo-boateng-sarpong-96b2b039a" target="_blank" rel="noopener">LinkedIn -&gt; Kwadwo Boateng-Sarpong</a>
+      <a href="cv.pdf" download="Kwadwo-Boateng-Sarpong-CV.pdf" class="cv">Download CV -&gt; PDF</a>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+// ---------- Content ----------
+const TAGS = ['All','Full-stack','React','Next.js','TypeScript','PHP','SQL','AI','Client','Cloud'];
+const PROJECTS = [
+  {name:'QuickShop', l:'QuickShop\nEscrow marketplace', r:'React · Express\nTest mode', status:'Test mode', c:'#aa88ff', gx:'75%', gy:'25%',
+   href:'https://github.com/NKojo3914/QuickShop', tags:['Full-stack','React','TypeScript','SQL','AI']},
+  {name:'POS & Inventory', l:'POS & Inventory\nRetail system', r:'PHP · MySQL\nIn testing at a shop', status:'In testing', c:'#7fb7ff', gx:'20%', gy:'70%',
+   href:'', tags:['Full-stack','PHP','SQL','Client']},
+  {name:'Energy Monitor', l:'Energy Monitor\nUsage dashboard', r:'Next.js · Recharts\nPrototype', status:'Prototype', c:'#8affc8', gx:'85%', gy:'80%',
+   href:'https://github.com/NKojo3914/Energy-Consumption-Monitor', tags:['React','Next.js','TypeScript']},
+  {name:'KBC Construction', l:'KBC Construction\nClient website', r:'Next.js · Netlify\nLive', status:'Live', c:'#ffb070', gx:'30%', gy:'20%',
+   href:'https://kbc-construction.netlify.app/', tags:['React','Next.js','TypeScript','Client']},
+  {name:'AWS re/Start', l:'AWS re/Start\nStatic site', r:'HTML · AWS\nDone', status:'Done', c:'#ffd36e', gx:'60%', gy:'60%',
+   href:'https://github.com/NKojo3914/aws-restart-static-site', tags:['Cloud']},
+  {name:'Next project', l:'Next project\nIn progress', r:'To come\nSoon', status:'', soon:true, href:'', tags:[]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const list = document.getElementById('list');
+list.innerHTML = PROJECTS.map((p,i) => {
+  const tag = p.href ? 'a' : 'div';
+  const attrs = p.href ? ` href="${esc(p.href)}" target="_blank" rel="noopener"` : '';
+  const art = p.soon
+    ? `<div class="art soon"><u>Slot 06</u><i>In progress</i></div>`
+    : `<div class="art" style="--c:${p.c};--gx:${p.gx};--gy:${p.gy}"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em><i>${esc(p.name)}</i></div>`;
+  return `<${tag} class="card" data-i="${i}"${attrs}><div class="thumb">${art}</div><div class="meta"><div>${esc(p.l)}</div><div>${esc(p.r)}</div></div></${tag}>`;
+}).join('');
+
+document.getElementById('worklinks').innerHTML = PROJECTS.filter(p => !p.soon).map(p =>
+  p.href ? `<a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.name)} -&gt; ${esc(p.status)}</a>`
+         : `<span class="todo">${esc(p.name)} -&gt; ${esc(p.status)}</span>`).join('');
+
+const tagsEl = document.getElementById('tags');
+tagsEl.innerHTML = TAGS.map((t,i) => `<button type="button" data-t="${esc(t)}" class="${i?'':'on'}" aria-pressed="${i?'false':'true'}">${esc(t)}</button>`).join('');
+const countEl = document.getElementById('count');
+const filter = t => {
+  let n = 0;
+  for (const el of list.children) {
+    const p = PROJECTS[el.dataset.i];
+    const show = t === 'All' || p.tags.includes(t);
+    el.hidden = !show;
+    if (show && !p.soon) n++;
+  }
+  countEl.textContent = String(n).padStart(2,'0');
+  for (const b of tagsEl.children) { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+};
+tagsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) filter(b.dataset.t); });
+filter('All');
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+<script>
+{
+if (window.THREE) {
+const canvas = document.getElementById('bg');
+const isMobile = matchMedia('(max-width:760px), (pointer:coarse)').matches;
+const SIZE = isMobile ? 128 : 512;                 // 16,384 or 262,144 points
+let DPR = Math.min(devicePixelRatio || 1, 2);
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:false, powerPreference:'high-performance'});
+} catch (e) { renderer = null; }
+
+if (renderer && renderer.capabilities.isWebGL2) {
+renderer.setPixelRatio(DPR);
+renderer.setSize(innerWidth, innerHeight, false);
+renderer.setClearColor(0x000000, 1);
+renderer.autoClear = true;
+const gl = renderer.getContext();
+const POS_TYPE = gl.getExtension('EXT_color_buffer_float') ? THREE.FloatType : THREE.HalfFloatType;
+gl.getExtension('OES_texture_float_linear');
+
+// ---------- Fullscreen pass helper ----------
+const quadScene = new THREE.Scene();
+const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+quad.frustumCulled = false;
+quadScene.add(quad);
+const pass = (mat, target) => { quad.material = mat; renderer.setRenderTarget(target); renderer.render(quadScene, quadCam); };
+const makeRT = (w, h, type, filter) => new THREE.WebGLRenderTarget(w, h, {
+  type, format: THREE.RGBAFormat, minFilter: filter, magFilter: filter,
+  wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping, depthBuffer: false, stencilBuffer: false
+});
+const makeDouble = (w, h, type, filter) => {
+  const o = {read: makeRT(w, h, type, filter), write: makeRT(w, h, type, filter)};
+  o.swap = () => { const t = o.read; o.read = o.write; o.write = t; };
+  return o;
+};
+const mat = (frag, uniforms, vert) => new THREE.ShaderMaterial({
+  uniforms, fragmentShader: frag, vertexShader: vert || baseVert, depthTest: false, depthWrite: false
+});
+
+// ---------- Fluid simulation ----------
+const SIM = 256, DYE = 512;
+const F = {velDiss: .98, denDiss: .97, presDiss: .95, presIters: 5, curl: 30, dt: 1/60};
+const baseVert = `
+uniform vec2 texel;
+varying vec2 vUv, vL, vR, vT, vB;
+void main(){
+  vUv = uv; vL = uv - vec2(texel.x, 0.); vR = uv + vec2(texel.x, 0.);
+  vT = uv + vec2(0., texel.y); vB = uv - vec2(0., texel.y);
+  gl_Position = vec4(position.xy, 0., 1.);
+}`;
+const HEAD = `precision highp float; varying vec2 vUv, vL, vR, vT, vB;`;
+const simTexel = {value: new THREE.Vector2(1/SIM, 1/SIM)};
+const dyeTexel = {value: new THREE.Vector2(1/DYE, 1/DYE)};
+
+const velocity = makeDouble(SIM, SIM, THREE.HalfFloatType, THREE.LinearFilter);
+const density  = makeDouble(DYE, DYE, THREE.HalfFloatType, THREE.LinearFilter);
+const pressure = makeDouble(SIM, SIM, THREE.HalfFloatType, THREE.NearestFilter);
+const divergenceRT = makeRT(SIM, SIM, THREE.HalfFloatType, THREE.NearestFilter);
+const curlRT = makeRT(SIM, SIM, THREE.HalfFloatType, THREE.NearestFilter);
+
+const splatMat = mat(`${HEAD}
+uniform sampler2D uTarget; uniform float aspect, radius; uniform vec3 color; uniform vec2 p0, p1;
+void main(){
+  vec2 pa = vUv - p0, ba = p1 - p0; pa.x *= aspect; ba.x *= aspect;
+  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0., 1.);
+  vec2 d = pa - ba * h;
+  vec3 s = exp(-dot(d, d) / (radius * radius)) * color;
+  gl_FragColor = vec4(texture2D(uTarget, vUv).xyz + s, 1.);
+}`, {uTarget:{value:null}, aspect:{value:1}, radius:{value:.01}, color:{value:new THREE.Vector3()}, p0:{value:new THREE.Vector2()}, p1:{value:new THREE.Vector2()}, texel:simTexel});
+
+const curlMat = mat(`${HEAD}
+uniform sampler2D uVelocity;
+void main(){
+  float L = texture2D(uVelocity, vL).y, R = texture2D(uVelocity, vR).y;
+  float T = texture2D(uVelocity, vT).x, B = texture2D(uVelocity, vB).x;
+  gl_FragColor = vec4(0.5 * (R - L - T + B), 0., 0., 1.);
+}`, {uVelocity:{value:null}, texel:simTexel});
+
+const vortMat = mat(`${HEAD}
+uniform sampler2D uVelocity, uCurl; uniform float curl, dt;
+void main(){
+  float L = texture2D(uCurl, vL).x, R = texture2D(uCurl, vR).x, T = texture2D(uCurl, vT).x, B = texture2D(uCurl, vB).x;
+  float C = texture2D(uCurl, vUv).x;
+  vec2 f = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
+  f /= length(f) + 1e-4; f *= curl * C; f.y *= -1.;
+  gl_FragColor = vec4(texture2D(uVelocity, vUv).xy + f * dt, 0., 1.);
+}`, {uVelocity:{value:null}, uCurl:{value:null}, curl:{value:F.curl}, dt:{value:F.dt}, texel:simTexel});
+
+const divMat = mat(`${HEAD}
+uniform sampler2D uVelocity;
+void main(){
+  float L = texture2D(uVelocity, vL).x, R = texture2D(uVelocity, vR).x;
+  float T = texture2D(uVelocity, vT).y, B = texture2D(uVelocity, vB).y;
+  vec2 C = texture2D(uVelocity, vUv).xy;
+  if (vL.x < 0.) L = -C.x; if (vR.x > 1.) R = -C.x; if (vT.y > 1.) T = -C.y; if (vB.y < 0.) B = -C.y;
+  gl_FragColor = vec4(0.5 * (R - L + T - B), 0., 0., 1.);
+}`, {uVelocity:{value:null}, texel:simTexel});
+
+const scaleMat = mat(`${HEAD}
+uniform sampler2D uTexture; uniform float value;
+void main(){ gl_FragColor = value * texture2D(uTexture, vUv); }`, {uTexture:{value:null}, value:{value:F.presDiss}, texel:simTexel});
+
+const presMat = mat(`${HEAD}
+uniform sampler2D uPressure, uDivergence;
+void main(){
+  float L = texture2D(uPressure, vL).x, R = texture2D(uPressure, vR).x, T = texture2D(uPressure, vT).x, B = texture2D(uPressure, vB).x;
+  gl_FragColor = vec4((L + R + B + T - texture2D(uDivergence, vUv).x) * 0.25, 0., 0., 1.);
+}`, {uPressure:{value:null}, uDivergence:{value:null}, texel:simTexel});
+
+const gradMat = mat(`${HEAD}
+uniform sampler2D uPressure, uVelocity;
+void main(){
+  float L = texture2D(uPressure, vL).x, R = texture2D(uPressure, vR).x, T = texture2D(uPressure, vT).x, B = texture2D(uPressure, vB).x;
+  gl_FragColor = vec4(texture2D(uVelocity, vUv).xy - vec2(R - L, T - B), 0., 1.);
+}`, {uPressure:{value:null}, uVelocity:{value:null}, texel:simTexel});
+
+const advMat = mat(`${HEAD}
+uniform sampler2D uVelocity, uSource; uniform vec2 velTexel; uniform float dt, dissipation;
+void main(){
+  vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * velTexel;
+  gl_FragColor = dissipation * texture2D(uSource, coord);
+}`, {uVelocity:{value:null}, uSource:{value:null}, velTexel:simTexel, dt:{value:F.dt}, dissipation:{value:1}, texel:simTexel});
+
+const splat = (target, x0, y0, x1, y1, color, radius) => {
+  const u = splatMat.uniforms;
+  u.uTarget.value = target.read.texture;
+  u.aspect.value = innerWidth / innerHeight;
+  u.p0.value.set(x0, y0); u.p1.value.set(x1, y1);
+  u.color.value.copy(color);
+  u.radius.value = Math.max(radius, 1e-4);
+  pass(splatMat, target.write); target.swap();
+};
+
+const stepFluid = () => {
+  curlMat.uniforms.uVelocity.value = velocity.read.texture; pass(curlMat, curlRT);
+  vortMat.uniforms.uVelocity.value = velocity.read.texture; vortMat.uniforms.uCurl.value = curlRT.texture;
+  pass(vortMat, velocity.write); velocity.swap();
+  divMat.uniforms.uVelocity.value = velocity.read.texture; pass(divMat, divergenceRT);
+  scaleMat.uniforms.uTexture.value = pressure.read.texture; pass(scaleMat, pressure.write); pressure.swap();
+  presMat.uniforms.uDivergence.value = divergenceRT.texture;
+  for (let i = 0; i < F.presIters; i++) { presMat.uniforms.uPressure.value = pressure.read.texture; pass(presMat, pressure.write); pressure.swap(); }
+  gradMat.uniforms.uPressure.value = pressure.read.texture; gradMat.uniforms.uVelocity.value = velocity.read.texture;
+  pass(gradMat, velocity.write); velocity.swap();
+  advMat.uniforms.texel = simTexel;
+  advMat.uniforms.uVelocity.value = velocity.read.texture; advMat.uniforms.uSource.value = velocity.read.texture;
+  advMat.uniforms.dissipation.value = F.velDiss; pass(advMat, velocity.write); velocity.swap();
+  advMat.uniforms.uVelocity.value = velocity.read.texture; advMat.uniforms.uSource.value = density.read.texture;
+  advMat.uniforms.dissipation.value = F.denDiss; pass(advMat, density.write); density.swap();
+};
+
+// ---------- Particle position simulation ----------
+const N = SIZE * SIZE;
+const originData = new Float32Array(N * 4);
+for (let i = 0; i < N; i++) {
+  originData[i*4]   = Math.random() * 2 - 1;
+  originData[i*4+1] = Math.random() * 2 - 1;
+  originData[i*4+2] = Math.random() * 2 - 1;
+  originData[i*4+3] = 1;
+}
+const originTex = new THREE.DataTexture(originData, SIZE, SIZE, THREE.RGBAFormat, THREE.FloatType);
+originTex.minFilter = originTex.magFilter = THREE.NearestFilter;
+originTex.needsUpdate = true;
+const posRT = makeDouble(SIZE, SIZE, POS_TYPE, THREE.NearestFilter);
+let posTex = originTex;   // first frame reads the random origins
+
+const SHAPE = `
+vec3 qrot(vec3 v, vec4 q){ return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+float sdfShape(vec3 p){
+  float l = length(p);
+  if (l > 0.8) return l - 0.7;
+  p.z = sqrt(p.z * p.z + 0.0215) - sqrt(0.012);
+  p = qrot(p, vec4(0.5)).zxy;
+  float a = atan(p.y, p.x);
+  float R = 0.145 + 0.018 * sin(2.0 * a + 0.6);
+  vec2 q = vec2(length(p.xy) - R, p.z - 0.035 * sin(a + 0.4));
+  float tw = a + 0.3 * sin(3.0 * a);
+  q = mat2(cos(tw), -sin(tw), sin(tw), cos(tw)) * q;
+  float r = 0.058 + 0.016 * sin(3.0 * a + 1.1) + 0.009 * sin(5.0 * a);
+  return (length(q / vec2(1.0, 0.62)) - r) * 0.62;
+}
+vec3 sdfNormal(vec3 p){
+  const vec2 e = vec2(0.001, 0.0);
+  return vec3(sdfShape(p + e.xyy) - sdfShape(p - e.xyy),
+              sdfShape(p + e.yxy) - sdfShape(p - e.yxy),
+              sdfShape(p + e.yyx) - sdfShape(p - e.yyx)) / (2.0 * e.x);
+}
+vec3 curlNoise(vec3 p){
+  // analytic curl of three sine-sum potentials
+  vec3 c = vec3(
+    2.1 * cos(p.y * 2.1 + 1.3) + 1.1 * cos(p.y * 3.7 + 0.2) - 1.9 * cos(p.z * 1.9 + 2.1) - 2.9 * cos(p.z * 2.9 + 0.8),
+    2.3 * cos(p.z * 2.3 + 1.3) + 1.6 * cos(p.z * 3.1 + 2.4) - 1.3 * cos(p.x * 1.3 + 0.5) - 2.5 * cos(p.x * 2.5 + 1.9),
+    2.7 * cos(p.x * 2.7 + 0.7) + 1.4 * cos(p.x * 3.3 + 2.8) - 1.7 * cos(p.y * 1.7 + 0.1) - 2.2 * cos(p.y * 2.2 + 1.5));
+  return normalize(c + 1e-5);
+}`;
+
+const simMat = mat(`precision highp float;
+varying vec2 vUv;
+uniform sampler2D uPos, uOrigin, uVel, uDens;
+uniform float time, HZ, uMouse;
+uniform mat4 uProj, uModel;
+uniform mat3 uFlow;
+${SHAPE}
+void main(){
+  vec3 pos = texture2D(uPos, vUv).xyz;
+  vec3 origin = texture2D(uOrigin, vUv).xyz;
+  if (length(pos) > 0.7) pos /= 2.0;
+  pos += curlNoise(pos * 0.1 + time * 0.05) * 1.0 * 0.0002 * HZ;
+  vec3 g = sdfNormal(pos);
+  float d = sdfShape(pos);
+  pos += cross(normalize(pos + 1e-5), normalize(g + 1e-5)) * 0.0005;
+  pos += -g * d * 0.5;
+  pos += (origin - pos) * 0.0002 * HZ;
+  vec4 clip = uProj * uModel * vec4(pos, 1.0);
+  vec2 suv = clip.xy / clip.w * 0.5 + 0.5;
+  vec2 v = texture2D(uVel, suv).xy;
+  v *= min(1.0, 80.0 / (length(v) + 1e-4));            // cap so a fast flick stirs instead of scattering
+  vec3 flow = uFlow * vec3(v, 0.0);
+  float dens = clamp(texture2D(uDens, suv).r, 0.0, 1.0);
+  pos += flow * 0.0001 * HZ * uMouse * dens;
+  gl_FragColor = vec4(pos, 1.0);
+}`, {
+  uPos:{value:null}, uOrigin:{value:originTex}, uVel:{value:null}, uDens:{value:null},
+  time:{value:0}, HZ:{value:1}, uMouse:{value:0.4},
+  uProj:{value:new THREE.Matrix4()}, uModel:{value:new THREE.Matrix4()}, uFlow:{value:new THREE.Matrix3()}
+}, `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`);
+
+// ---------- Scene ----------
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 1000);
+const camBase = new THREE.Vector3(-1.17, 0, 6);
+const look = new THREE.Vector3();
+camera.position.copy(camBase);
+camera.lookAt(look);
+const group = new THREE.Group();
+const D = THREE.MathUtils.degToRad;
+group.position.set(0.343, 0.16, -1);
+group.rotation.set(D(-28.4), D(390), D(4.92));
+group.scale.set(5, 5, 6);
+scene.add(group);
+
+// matcap sprite: soft grey sphere, drawn once and kept as a data URI
+const mc = document.createElement('canvas'); mc.width = mc.height = 64;
+const cx = mc.getContext('2d');
+const grd = cx.createRadialGradient(24, 22, 2, 32, 32, 34);
+grd.addColorStop(0, '#f4f4f4'); grd.addColorStop(.35, '#b9b9b9'); grd.addColorStop(.75, '#5a5a5a'); grd.addColorStop(1, '#1e1e1e');
+cx.fillStyle = grd; cx.fillRect(0, 0, 64, 64);
+const matcapImg = new Image();
+const matcap = new THREE.Texture(matcapImg);
+matcapImg.onload = () => { matcap.needsUpdate = true; };
+matcapImg.src = mc.toDataURL('image/png');
+
+const geo = new THREE.BufferGeometry();
+const uvPos = new Float32Array(N * 3), rnd = new Float32Array(N * 4);
+for (let i = 0; i < N; i++) {
+  uvPos[i*3] = ((i % SIZE) + 0.5) / SIZE;
+  uvPos[i*3+1] = (Math.floor(i / SIZE) + 0.5) / SIZE;
+  rnd[i*4] = Math.random(); rnd[i*4+1] = Math.random(); rnd[i*4+2] = Math.random(); rnd[i*4+3] = Math.random();
+}
+geo.setAttribute('position', new THREE.BufferAttribute(uvPos, 3));
+geo.setAttribute('random', new THREE.BufferAttribute(rnd, 4));
+
+const pointMat = new THREE.ShaderMaterial({
+  transparent: true, depthTest: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: {uPos:{value:null}, matcap:{value:matcap}, time:{value:0}, uDPR:{value:DPR}},
+  vertexShader: `
+attribute vec4 random;
+uniform sampler2D uPos; uniform float uDPR;
+varying vec4 vR; varying float vScale;
+void main(){
+  vec3 pos = texture2D(uPos, position.xy).xyz;
+  pos *= mix(1.0, 1.5, pow(random.y, 150.0));
+  vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+  float dist = length(mv.xyz);
+  vScale = smoothstep(3.0, 15.0, dist) * mix(0.5, 1.0, random.z);
+  gl_PointSize = 0.04 * uDPR * 2.0 * vScale * (1000.0 / dist);
+  vR = random;
+  gl_Position = projectionMatrix * mv;
+}`,
+  fragmentShader: `
+uniform sampler2D matcap; uniform float time;
+varying vec4 vR; varying float vScale;
+vec3 softLight(vec3 b, vec3 s){ return mix(2.0*b*s + b*b*(1.0-2.0*s), sqrt(b)*(2.0*s-1.0) + 2.0*b*(1.0-s), step(0.5, s)); }
+vec3 overlay(vec3 b, vec3 s){ return mix(2.0*b*s, 1.0 - 2.0*(1.0-b)*(1.0-s), step(0.5, b)); }
+void main(){
+  vec2 c = gl_PointCoord - 0.5;
+  if (length(c) > 0.5 || vScale < 0.1) discard;
+  vec3 col = vec3(mix(0.0, 0.2, vR.x));
+  col = mix(col, vec3(0.6, 0.45, 1.0), pow(vR.z, 100.0));
+  col *= 0.5 + (0.4 + sin(time * 4.0 + vR.y * 20.0)) * pow(vR.z, 10.0) * 2.5;
+  col = max(col, 0.0);
+  float a = sin(time + vR.z * 20.0) * 0.5 + 1.0;
+  vec3 m = texture2D(matcap, mat2(cos(a), -sin(a), sin(a), cos(a)) * c + 0.5).rgb;
+  col = mix(col, softLight(col, m), 0.8);
+  col = mix(col, overlay(col, m), 0.2);
+  gl_FragColor = vec4(col, 1.0);
+}`
+});
+const points = new THREE.Points(geo, pointMat);
+points.frustumCulled = false;
+group.add(points);
+
+// ---------- Input ----------
+const mouse = {x: innerWidth / 2, y: innerHeight / 2};
+const prev = {x: mouse.x, y: mouse.y};
+let lastSplat = 0;
+const setPointer = (x, y) => { mouse.x = x; mouse.y = y; };
+addEventListener('pointermove', e => setPointer(e.clientX, e.clientY), {passive: true});
+addEventListener('touchstart', e => { const t = e.touches[0]; if (t) { setPointer(t.clientX, t.clientY); prev.x = t.clientX; prev.y = t.clientY; } }, {passive: true});
+addEventListener('touchmove', e => { const t = e.touches[0]; if (t) setPointer(t.clientX, t.clientY); }, {passive: true});
+
+const map = (v, a, b, c, d) => c + (d - c) * Math.min(Math.max((v - a) / (b - a), 0), 1);
+const velColor = new THREE.Vector3(), white = new THREE.Vector3(1, 1, 1);
+const handleInput = now => {
+  const dx = mouse.x - prev.x, dy = mouse.y - prev.y, len = Math.hypot(dx, dy);
+  if (len > 0.01) {
+    const radius = map(len, 0, 5, 0, 60) * 0.6 * (isMobile ? 0.8 : 1) / 200;
+    const mult = map(len, 0, 15, 0, 10);
+    const w = innerWidth, h = innerHeight;
+    const x1 = mouse.x / w, y1 = 1 - mouse.y / h;
+    let x0 = prev.x / w, y0 = 1 - prev.y / h;
+    if (now - lastSplat > 50) { x0 = x1; y0 = y1; }
+    velColor.set(dx * mult, -dy * mult, 1);
+    splat(velocity, x0, y0, x1, y1, velColor, radius);
+    splat(density, x0, y0, x1, y1, white, radius);
+    lastSplat = now;
+  }
+  prev.x = mouse.x; prev.y = mouse.y;
+};
+
+// ---------- Resize ----------
+const resize = () => {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(DPR);
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  // frame the form: between the columns on desktop, above the text on phones
+  const narrow = innerWidth <= 760;
+  const k = camera.aspect < 1 ? Math.min(1 / camera.aspect, 2.2) : 1;
+  camBase.set(-1.17 * (narrow ? 0.4 : 1), 0, 6 * k);
+  look.set(narrow ? 0.15 : innerWidth <= 1100 ? 0.05 : 0.45, narrow ? -0.9 * k : 0, 0);
+  pointMat.uniforms.uDPR.value = DPR;
+};
+addEventListener('resize', resize);
+resize();
+
+// ---------- Loop ----------
+const camTarget = new THREE.Vector3();
+const qTmp = new THREE.Quaternion(), qGroup = new THREE.Quaternion(), m4 = new THREE.Matrix4();
+let t0 = performance.now(), time = 0;
+const frame = now => {
+  const dt = Math.min((now - t0) / 1000, 1 / 20); t0 = now;
+  time += dt;
+  const HZ = dt * 60;
+
+  // gaze camera
+  const nx = mouse.x / innerWidth * 2 - 1, ny = mouse.y / innerHeight * 2 - 1;
+  camTarget.set(camBase.x + nx * -1 * 0.5, camBase.y + ny * 2 * 0.25, camBase.z);
+  camera.position.lerp(camTarget, 0.05);
+  camera.lookAt(look);
+  camera.updateMatrixWorld();
+  group.updateMatrixWorld();
+
+  handleInput(now);
+  stepFluid();
+
+  // particle sim
+  const u = simMat.uniforms;
+  u.uPos.value = posTex;
+  u.uVel.value = velocity.read.texture;
+  u.uDens.value = density.read.texture;
+  u.time.value = time; u.HZ.value = HZ;
+  u.uProj.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  u.uModel.value.copy(group.matrixWorld);
+  group.getWorldQuaternion(qGroup);
+  qTmp.copy(qGroup).invert().multiply(camera.quaternion);
+  u.uFlow.value.setFromMatrix4(m4.makeRotationFromQuaternion(qTmp));
+  pass(simMat, posRT.write);
+  posRT.swap();
+  posTex = posRT.read.texture;
+
+  pointMat.uniforms.uPos.value = posTex;
+  pointMat.uniforms.time.value = time;
+  renderer.setRenderTarget(null);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+}
+}
+}
+</script>
+</body>
+</html>
