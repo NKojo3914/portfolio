@@ -39,6 +39,8 @@ a.card:hover{opacity:.7}
 .art i{position:absolute;left:14px;bottom:12px;font-style:normal;font-size:22px;color:#fff;line-height:1}
 .art em{position:absolute;right:12px;top:12px;font-style:normal;font-size:10px;color:#000;background:#e6e6e6;padding:3px 6px}
 .art u{position:absolute;left:14px;top:14px;text-decoration:none;font-size:10px;color:var(--muted)}
+.art.shot{background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 45%)}
+.art.shot u{left:12px;top:12px;color:#fff;background:rgba(0,0,0,.6);padding:3px 6px}
 .art.soon{background:#050505;border:1px dashed #333}
 .art.soon i{color:var(--muted)}
 .meta{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:12px}
@@ -130,13 +132,13 @@ a.card:hover{opacity:.7}
 // ---------- Content ----------
 const TAGS = ['All','Full-stack','React','Next.js','TypeScript','PHP','SQL','AI','Client','Cloud'];
 const PROJECTS = [
-  {name:'QuickShop', l:'QuickShop\nEscrow marketplace', r:'React · Express\nTest mode', status:'Test mode', c:'#aa88ff', gx:'75%', gy:'25%',
+  {name:'QuickShop', l:'QuickShop\nEscrow marketplace', r:'React · Express\nTest mode', status:'Test mode', img:'img/quickshop.jpg', c:'#aa88ff', gx:'75%', gy:'25%',
    href:'https://github.com/NKojo3914/QuickShop', tags:['Full-stack','React','TypeScript','SQL','AI']},
-  {name:'POS & Inventory', l:'POS & Inventory\nRetail system', r:'PHP · MySQL\nIn testing at a shop', status:'In testing', c:'#7fb7ff', gx:'20%', gy:'70%',
+  {name:'POS & Inventory', l:'POS & Inventory\nRetail system', r:'PHP · MySQL\nIn testing at a shop', status:'In testing', img:'img/pos.jpg', c:'#7fb7ff', gx:'20%', gy:'70%',
    href:'', tags:['Full-stack','PHP','SQL','Client']},
   {name:'Energy Monitor', l:'Energy Monitor\nUsage dashboard', r:'Next.js · Recharts\nPrototype', status:'Prototype', c:'#8affc8', gx:'85%', gy:'80%',
    href:'https://github.com/NKojo3914/Energy-Consumption-Monitor', tags:['React','Next.js','TypeScript']},
-  {name:'KBC Construction', l:'KBC Construction\nClient website', r:'Next.js · Netlify\nLive', status:'Live', c:'#ffb070', gx:'30%', gy:'20%',
+  {name:'KBC Construction', l:'KBC Construction\nClient website', r:'Next.js · Netlify\nLive', status:'Live', img:'img/kbc.jpg', c:'#ffb070', gx:'30%', gy:'20%',
    href:'https://kbc-construction.netlify.app/', tags:['React','Next.js','TypeScript','Client']},
   {name:'AWS re/Start', l:'AWS re/Start\nStatic site', r:'HTML · AWS\nDone', status:'Done', c:'#ffd36e', gx:'60%', gy:'60%',
    href:'https://github.com/NKojo3914/aws-restart-static-site', tags:['Cloud']},
@@ -150,6 +152,8 @@ list.innerHTML = PROJECTS.map((p,i) => {
   const attrs = p.href ? ` href="${esc(p.href)}" target="_blank" rel="noopener"` : '';
   const art = p.soon
     ? `<div class="art soon"><u>Slot 06</u><i>In progress</i></div>`
+    : p.img
+    ? `<img src="${esc(p.img)}" alt="${esc(p.name)} screenshot" width="960" height="480" loading="lazy" decoding="async"><div class="art shot"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em></div>`
     : `<div class="art" style="--c:${p.c};--gx:${p.gx};--gy:${p.gy}"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em><i>${esc(p.name)}</i></div>`;
   return `<${tag} class="card" data-i="${i}"${attrs}><div class="thumb">${art}</div><div class="meta"><div>${esc(p.l)}</div><div>${esc(p.r)}</div></div></${tag}>`;
 }).join('');
