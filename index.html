@@ -29,7 +29,14 @@ a{color:inherit}
 .list::-webkit-scrollbar{display:none}
 .card{display:block;padding:18px 0;border-top:1px solid var(--line)}
 .card[hidden]{display:none}
-a.thumb{display:block;transition:opacity .3s}a.thumb:hover{opacity:.8}
+.thumbwrap{position:relative}
+button.thumb{all:unset;display:block;width:100%;cursor:pointer;position:relative;height:160px;border-radius:2px;background:#0a0a0a;overflow:hidden;transition:opacity .3s}
+button.thumb:hover{opacity:.8}button.thumb:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.pick{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.82);border-radius:2px}
+.thumbwrap.open .pick{display:flex}
+.pick small{font-size:11px;color:var(--muted);margin-bottom:4px}
+.pick .act{min-width:150px;text-align:center;padding:9px 12px}
+.act.off{color:var(--muted);cursor:default}.act.off:hover{background:var(--chip);color:var(--muted)}
 .acts{display:flex;gap:6px;margin-top:10px}
 .act{background:var(--chip);color:#fff;padding:5px 9px;font-size:11px;text-decoration:none;transition:background .3s,color .3s}
 .act:hover,.act:focus-visible{background:#e6e6e6;color:#000;outline:none}
@@ -137,7 +144,7 @@ const TAGS = ['All','Full-stack','React','Next.js','TypeScript','PHP','SQL','AI'
 const PROJECTS = [
   {name:'QuickShop', l:'QuickShop\nEscrow marketplace', r:'React · Express\nTest mode', status:'Test mode', img:'img/quickshop.jpg', c:'#aa88ff', gx:'75%', gy:'25%',
    code:'https://github.com/NKojo3914/QuickShop',
-   live:'', // QuickShop's live app address goes here; the card then offers Live app and Code
+   live:'', demoSoon:true, // QuickShop's live app address goes here; the card then offers Live app and Code
    tags:['Full-stack','React','TypeScript','SQL','AI']},
   {name:'POS & Inventory', l:'POS & Inventory\nRetail system', r:'PHP · MySQL\nIn testing at a shop', status:'In testing', img:'img/pos.jpg', c:'#7fb7ff', gx:'20%', gy:'70%',
    tags:['Full-stack','PHP','SQL','Client']},
@@ -156,20 +163,30 @@ const list = document.getElementById('list');
 const ext = u => ` href="${esc(u)}" target="_blank" rel="noopener"`;
 list.innerHTML = PROJECTS.map((p,i) => {
   p.href = p.live || p.code || '';
-  const tag = p.href ? 'a' : 'div';
-  const attrs = p.href ? ext(p.href) : '';
-  const acts = [p.live && `<a class="act"${ext(p.live)}>Live app -&gt;</a>`, p.code && `<a class="act"${ext(p.code)}>Code -&gt;</a>`].filter(Boolean).join('');
+  const acts = [p.live ? `<a class="act"${ext(p.live)}>Live app -&gt;</a>` : (p.code && p.demoSoon ? `<span class="act off">Live app -&gt; soon</span>` : ''),
+                p.code && `<a class="act"${ext(p.code)}>Code -&gt;</a>`].filter(Boolean).join('');
+  // clicking the picture asks which one to open instead of jumping straight to a link
+  const tag = acts ? 'button' : 'div';
+  const attrs = acts ? ` type="button" aria-expanded="false" aria-label="Open ${esc(p.name)}: choose live app or code"` : '';
   const art = p.soon
     ? `<div class="art soon"><u>Slot 06</u><i>In progress</i></div>`
     : p.img
     ? `<img src="${esc(p.img)}" alt="${esc(p.name)} screenshot" width="960" height="480" loading="lazy" decoding="async"><div class="art shot"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em></div>`
     : `<div class="art" style="--c:${p.c};--gx:${p.gx};--gy:${p.gy}"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em><i>${esc(p.name)}</i></div>`;
-  return `<div class="card" data-i="${i}"><${tag} class="thumb"${attrs}>${art}</${tag}><div class="meta"><div>${esc(p.l)}</div><div>${esc(p.r)}</div></div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+  return `<div class="card" data-i="${i}"><div class="thumbwrap"><${tag} class="thumb"${attrs}>${art}</${tag}>${acts ? `<div class="pick"><small>Open ${esc(p.name)}</small>${acts}</div>` : ''}</div><div class="meta"><div>${esc(p.l)}</div><div>${esc(p.r)}</div></div></div>`;
 }).join('');
 
 document.getElementById('worklinks').innerHTML = PROJECTS.filter(p => !p.soon).map(p =>
   p.href ? `<a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.name)} -&gt; ${esc(p.status)}</a>`
          : `<span class="todo">${esc(p.name)} -&gt; ${esc(p.status)}</span>`).join('');
+
+list.addEventListener('click', e => {
+  const t = e.target.closest('button.thumb');
+  for (const w of list.querySelectorAll('.thumbwrap.open')) if (!t || w !== t.parentNode) { w.classList.remove('open'); w.firstChild.setAttribute('aria-expanded', 'false'); }
+  if (t) { const w = t.parentNode, on = w.classList.toggle('open'); t.setAttribute('aria-expanded', on); if (on) w.querySelector('.pick a')?.focus(); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') for (const w of list.querySelectorAll('.thumbwrap.open')) { w.classList.remove('open'); w.firstChild.setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('click', e => { if (!e.target.closest('.thumbwrap')) for (const w of list.querySelectorAll('.thumbwrap.open')) w.classList.remove('open'); });
 
 const tagsEl = document.getElementById('tags');
 tagsEl.innerHTML = TAGS.map((t,i) => `<button type="button" data-t="${esc(t)}" class="${i?'':'on'}" aria-pressed="${i?'false':'true'}">${esc(t)}</button>`).join('');
