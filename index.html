@@ -27,9 +27,12 @@ a{color:inherit}
 .tags button.on{background:#e6e6e6;color:#000}
 .list{position:absolute;top:250px;left:24px;bottom:0;width:320px;overflow-y:auto;scrollbar-width:none;padding-bottom:24px}
 .list::-webkit-scrollbar{display:none}
-.card{display:block;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;transition:opacity .3s}
+.card{display:block;padding:18px 0;border-top:1px solid var(--line)}
 .card[hidden]{display:none}
-a.card:hover{opacity:.7}
+a.thumb{display:block;transition:opacity .3s}a.thumb:hover{opacity:.8}
+.acts{display:flex;gap:6px;margin-top:10px}
+.act{background:var(--chip);color:#fff;padding:5px 9px;font-size:11px;text-decoration:none;transition:background .3s,color .3s}
+.act:hover,.act:focus-visible{background:#e6e6e6;color:#000;outline:none}
 .thumb{position:relative;height:160px;border-radius:2px;background:#0a0a0a;overflow:hidden}
 .thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
 .art{position:absolute;inset:0;background:
@@ -67,7 +70,7 @@ a.card:hover{opacity:.7}
  .about .work{display:block}
  .about .long{display:none}
 }
-@media(prefers-reduced-motion:reduce){.card,.about a,.tags button{transition:none}}
+@media(prefers-reduced-motion:reduce){.thumb,.act,.about a,.tags button{transition:none}}
 </style>
 </head>
 <body>
@@ -133,29 +136,35 @@ a.card:hover{opacity:.7}
 const TAGS = ['All','Full-stack','React','Next.js','TypeScript','PHP','SQL','AI','Client','Cloud'];
 const PROJECTS = [
   {name:'QuickShop', l:'QuickShop\nEscrow marketplace', r:'React · Express\nTest mode', status:'Test mode', img:'img/quickshop.jpg', c:'#aa88ff', gx:'75%', gy:'25%',
-   href:'https://github.com/NKojo3914/QuickShop', tags:['Full-stack','React','TypeScript','SQL','AI']},
+   code:'https://github.com/NKojo3914/QuickShop',
+   live:'', // QuickShop's live app address goes here; the card then offers Live app and Code
+   tags:['Full-stack','React','TypeScript','SQL','AI']},
   {name:'POS & Inventory', l:'POS & Inventory\nRetail system', r:'PHP · MySQL\nIn testing at a shop', status:'In testing', img:'img/pos.jpg', c:'#7fb7ff', gx:'20%', gy:'70%',
-   href:'', tags:['Full-stack','PHP','SQL','Client']},
+   tags:['Full-stack','PHP','SQL','Client']},
   {name:'Energy Monitor', l:'Energy Monitor\nUsage dashboard', r:'Next.js · Recharts\nPrototype', status:'Prototype', c:'#8affc8', gx:'85%', gy:'80%',
-   href:'https://github.com/NKojo3914/Energy-Consumption-Monitor', tags:['React','Next.js','TypeScript']},
+   code:'https://github.com/NKojo3914/Energy-Consumption-Monitor', tags:['React','Next.js','TypeScript']},
   {name:'KBC Construction', l:'KBC Construction\nClient website', r:'Next.js · Netlify\nLive', status:'Live', img:'img/kbc.jpg', c:'#ffb070', gx:'30%', gy:'20%',
-   href:'https://kbc-construction.netlify.app/', tags:['React','Next.js','TypeScript','Client']},
+   live:'https://kbc-construction.netlify.app/', code:'https://github.com/NKojo3914/kbc-construction', tags:['React','Next.js','TypeScript','Client']},
   {name:'AWS re/Start', l:'AWS re/Start\nStatic site', r:'HTML · AWS\nDone', status:'Done', c:'#ffd36e', gx:'60%', gy:'60%',
-   href:'https://github.com/NKojo3914/aws-restart-static-site', tags:['Cloud']},
-  {name:'Next project', l:'Next project\nIn progress', r:'To come\nSoon', status:'', soon:true, href:'', tags:[]}
+   code:'https://github.com/NKojo3914/aws-restart-static-site', tags:['Cloud']},
+  {name:'Next project', l:'Next project\nIn progress', r:'To come\nSoon', status:'', soon:true, tags:[]}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const list = document.getElementById('list');
+// each card offers its own choices (Live app and/or Code); the picture opens the live app when there is one
+const ext = u => ` href="${esc(u)}" target="_blank" rel="noopener"`;
 list.innerHTML = PROJECTS.map((p,i) => {
+  p.href = p.live || p.code || '';
   const tag = p.href ? 'a' : 'div';
-  const attrs = p.href ? ` href="${esc(p.href)}" target="_blank" rel="noopener"` : '';
+  const attrs = p.href ? ext(p.href) : '';
+  const acts = [p.live && `<a class="act"${ext(p.live)}>Live app -&gt;</a>`, p.code && `<a class="act"${ext(p.code)}>Code -&gt;</a>`].filter(Boolean).join('');
   const art = p.soon
     ? `<div class="art soon"><u>Slot 06</u><i>In progress</i></div>`
     : p.img
     ? `<img src="${esc(p.img)}" alt="${esc(p.name)} screenshot" width="960" height="480" loading="lazy" decoding="async"><div class="art shot"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em></div>`
     : `<div class="art" style="--c:${p.c};--gx:${p.gx};--gy:${p.gy}"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em><i>${esc(p.name)}</i></div>`;
-  return `<${tag} class="card" data-i="${i}"${attrs}><div class="thumb">${art}</div><div class="meta"><div>${esc(p.l)}</div><div>${esc(p.r)}</div></div></${tag}>`;
+  return `<div class="card" data-i="${i}"><${tag} class="thumb"${attrs}>${art}</${tag}><div class="meta"><div>${esc(p.l)}</div><div>${esc(p.r)}</div></div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
 }).join('');
 
 document.getElementById('worklinks').innerHTML = PROJECTS.filter(p => !p.soon).map(p =>
