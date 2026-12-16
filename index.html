@@ -147,7 +147,7 @@ const PROJECTS = [
    live:'https://quickshopgh.netlify.app/',
    tags:['Full-stack','React','TypeScript','SQL','AI']},
   {name:'POS & Inventory', l:'POS & Inventory\nRetail system', r:'PHP · MySQL\nIn testing at a shop', status:'In testing', img:'img/pos.jpg', c:'#7fb7ff', gx:'20%', gy:'70%',
-   tags:['Full-stack','PHP','SQL','Client']},
+   live:'https://shopwura.site.je/', codePrivate:true, tags:['Full-stack','PHP','SQL','Client']},
   {name:'Energy Monitor', l:'Energy Monitor\nUsage dashboard', r:'Next.js · Recharts\nPrototype', status:'Prototype', c:'#8affc8', gx:'85%', gy:'80%',
    code:'https://github.com/NKojo3914/Energy-Consumption-Monitor', tags:['React','Next.js','TypeScript']},
   {name:'KBC Construction', l:'KBC Construction\nClient website', r:'Next.js · Netlify\nLive', status:'Live', img:'img/kbc.jpg', c:'#ffb070', gx:'30%', gy:'20%',
@@ -164,7 +164,7 @@ const ext = u => ` href="${esc(u)}" target="_blank" rel="noopener"`;
 list.innerHTML = PROJECTS.map((p,i) => {
   p.href = p.live || p.code || '';
   const acts = [p.live ? `<a class="act"${ext(p.live)}>Live app -&gt;</a>` : (p.code && p.demoSoon ? `<span class="act off">Live app -&gt; soon</span>` : ''),
-                p.code && `<a class="act"${ext(p.code)}>Code -&gt;</a>`].filter(Boolean).join('');
+                p.code ? `<a class="act"${ext(p.code)}>Code -&gt;</a>` : (p.codePrivate ? `<span class="act off">Code -&gt; private</span>` : '')].filter(Boolean).join('');
   // clicking the picture asks which one to open instead of jumping straight to a link
   const tag = acts ? 'button' : 'div';
   const attrs = acts ? ` type="button" aria-expanded="false" aria-label="Open ${esc(p.name)}: choose live app or code"` : '';
