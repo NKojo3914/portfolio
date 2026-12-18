@@ -41,6 +41,20 @@ a{color:inherit}
 @media(hover:none){.nav{opacity:1}}
 .dots{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;display:flex;gap:5px;padding:4px 6px;border-radius:8px;background:rgba(0,0,0,.55);pointer-events:none}
 .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4)}.dots i.on{background:#fff}
+.zoom{all:unset;position:absolute;right:8px;bottom:8px;padding:3px 6px;font-size:10px;color:#fff;background:rgba(0,0,0,.65);cursor:pointer;transition:background .3s,color .3s}
+.zoom:hover,.zoom:focus-visible{background:#e6e6e6;color:#000;outline:none}
+.lb{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#050505;color:var(--text);padding:16px 20px;gap:12px}
+.lb[hidden]{display:none}
+.lb-top,.lb-bottom{display:flex;align-items:center;gap:12px;font-size:12px}
+.lb-top #lb-title{color:#fff}.lb-top #lb-count{color:var(--muted);margin-right:auto}
+.lb-bottom{justify-content:space-between;flex-wrap:wrap;color:var(--muted);text-transform:none;letter-spacing:0}
+.lb-bottom #lb-acts{display:flex;gap:6px;text-transform:uppercase;letter-spacing:.02em}
+.lb button{all:unset;cursor:pointer;background:var(--chip);color:#fff;padding:6px 10px;font-size:11px}
+.lb button:hover,.lb button:focus-visible{background:#e6e6e6;color:#000;outline:none}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px}
+.lb-stage img{max-width:calc(100% - 120px);max-height:100%;object-fit:contain;border-radius:2px;background:#0a0a0a}
+.lb .lb-nav{padding:14px 12px;font-size:14px}
+@media(max-width:760px){.lb{padding:12px}.lb-stage{gap:0}.lb-stage img{max-width:100%}.lb .lb-nav{position:absolute;top:50%;padding:12px 10px;background:rgba(0,0,0,.6)}#lb-prev{left:12px}#lb-next{right:12px}}
 .pick{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.82);border-radius:2px}
 .thumbwrap.open .pick{display:flex}
 .pick small{font-size:11px;color:var(--muted);margin-bottom:4px}
@@ -147,6 +161,12 @@ a{color:inherit}
   </main>
 </div>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project screenshots" hidden>
+  <div class="lb-top"><span id="lb-title"></span><span id="lb-count"></span><button type="button" id="lb-full" title="Fullscreen">Fullscreen</button><button type="button" id="lb-close" title="Close (Esc)">Close x</button></div>
+  <div class="lb-stage"><button type="button" class="lb-nav" id="lb-prev" aria-label="Previous screenshot">&lt;</button><img id="lb-img" alt=""><button type="button" class="lb-nav" id="lb-next" aria-label="Next screenshot">&gt;</button></div>
+  <div class="lb-bottom"><span id="lb-cap"></span><span id="lb-acts"></span></div>
+</div>
+
 <script>
 {
 // ---------- Content ----------
@@ -188,6 +208,7 @@ list.innerHTML = PROJECTS.map((p,i) => {
     : shots.length
     ? `<div class="gal"${open}>${shots.map(([f,a]) => `<img src="img/${esc(f)}" alt="${esc(p.name)}: ${esc(a)}" width="960" height="480" loading="lazy" decoding="async">`).join('')}</div>`
       + (shots.length > 1 ? `<button type="button" class="nav prev" aria-label="Previous screenshot">&lt;</button><button type="button" class="nav next" aria-label="Next screenshot">&gt;</button><div class="dots">${shots.map((_,k) => `<i class="${k?'':'on'}"></i>`).join('')}</div>` : '')
+      + `<button type="button" class="zoom" aria-label="View ${esc(p.name)} screenshots larger" title="View larger">[ + ]</button>`
       + badges
     : `<div class="art" style="--c:${p.c};--gx:${p.gx};--gy:${p.gy}"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em><i>${esc(p.name)}</i></div>`;
   const wrapOpen = !shots.length && !p.soon && acts ? open : '';
@@ -200,7 +221,45 @@ document.getElementById('worklinks').innerHTML = PROJECTS.filter(p => !p.soon).m
 
 const closeAll = keep => { for (const w of list.querySelectorAll('.thumbwrap.open')) if (w !== keep) { w.classList.remove('open'); w.querySelector('[data-open]')?.setAttribute('aria-expanded', 'false'); } };
 const toggle = t => { const w = t.closest('.thumbwrap'); closeAll(w); const on = w.classList.toggle('open'); t.setAttribute('aria-expanded', on); if (on) w.querySelector('.pick a')?.focus(); };
+// larger viewer: opens from the [ + ] button on a gallery
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let lbP = null, lbK = 0, lbFrom = null;
+const lbShow = k => {
+  const n = lbP.shots.length; lbK = (k + n) % n;
+  const [f, a] = lbP.shots[lbK];
+  lbImg.src = 'img/' + f; lbImg.alt = lbP.name + ': ' + a;
+  document.getElementById('lb-cap').textContent = a;
+  document.getElementById('lb-count').textContent = (lbK + 1) + ' / ' + n;
+  document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = n < 2;
+};
+const lbOpen = (p, k, from) => {
+  lbP = p; lbFrom = from; lb.hidden = false;
+  document.getElementById('lb-title').textContent = p.name;
+  document.getElementById('lb-acts').innerHTML = from.closest('.thumbwrap').querySelector('.pick')?.innerHTML.replace(/<small>.*?<\/small>/, '') || '';
+  lbShow(k); document.getElementById('lb-close').focus();
+};
+const lbClose = () => { if (lb.hidden) return; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); lb.hidden = true; lbFrom?.focus(); };
+document.getElementById('lb-close').onclick = lbClose;
+document.getElementById('lb-prev').onclick = () => lbShow(lbK - 1);
+document.getElementById('lb-next').onclick = () => lbShow(lbK + 1);
+document.getElementById('lb-full').onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else (lb.requestFullscreen ? lb.requestFullscreen() : Promise.reject()).catch(() => {});
+};
+if (!document.fullscreenEnabled) document.getElementById('lb-full').hidden = true;
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lbClose(); });
+lb.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') lbShow(lbK - 1);
+  else if (e.key === 'ArrowRight') lbShow(lbK + 1);
+  else if (e.key === 'Tab') { const f = [...lb.querySelectorAll('button:not([hidden]),a')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length-1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+});
+let tx = null;
+lbImg.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
+lbImg.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) lbShow(lbK + (d < 0 ? 1 : -1)); tx = null; }, {passive: true});
+
 list.addEventListener('click', e => {
+  const zoom = e.target.closest('.zoom');
+  if (zoom) { const g = zoom.parentNode.querySelector('.gal'); closeAll(); lbOpen(PROJECTS[zoom.closest('.card').dataset.i], Math.round(g.scrollLeft / g.clientWidth), zoom); return; }
   const nav = e.target.closest('.nav');
   if (nav) { const g = nav.parentNode.querySelector('.gal'); g.scrollBy({left: (nav.classList.contains('next') ? 1 : -1) * g.clientWidth, behavior: 'smooth'}); return; }
   const t = e.target.closest('[data-open]');
@@ -212,7 +271,7 @@ for (const g of list.querySelectorAll('.gal')) g.addEventListener('scroll', () =
   const k = Math.round(g.scrollLeft / g.clientWidth);
   g.parentNode.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', j === k));
 }, {passive: true});
-addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { lbClose(); closeAll(); } });
 document.addEventListener('click', e => { if (!e.target.closest('.thumbwrap')) for (const w of list.querySelectorAll('.thumbwrap.open')) w.classList.remove('open'); });
 
 const tagsEl = document.getElementById('tags');
