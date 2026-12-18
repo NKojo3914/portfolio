@@ -10,4 +10,4 @@
 [[headers]]
   for = "/cv.pdf"
   [headers.values]
-    Content-Disposition = "attachment; filename=Kwadwo-Boateng-Sarpong-CV.pdf"
+    Content-Disposition = "attachment; filename=Kwadwo-Frimpong-Boateng-Sarpong-CV.pdf"
