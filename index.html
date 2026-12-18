@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kojo Boateng-Sarpong</title>
-<meta name="description" content="Kojo Boateng-Sarpong is a full-stack developer in Kumasi, Ghana, building practical software for real businesses: marketplaces, point-of-sale systems and client websites.">
+<title>Kwadwo Frimpong Boateng Sarpong</title>
+<meta name="description" content="Kwadwo Frimpong Boateng Sarpong is a full-stack developer in Kumasi, Ghana, building practical software for real businesses: marketplaces, point-of-sale systems and client websites.">
 <style>
 :root{--accent:#aa88ff;--text:#dddddd;--muted:#8a8a8a;--chip:#1c1c1c;--line:#2a2a2a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,8 +30,17 @@ a{color:inherit}
 .card{display:block;padding:18px 0;border-top:1px solid var(--line)}
 .card[hidden]{display:none}
 .thumbwrap{position:relative}
-button.thumb{all:unset;display:block;width:100%;cursor:pointer;position:relative;height:160px;border-radius:2px;background:#0a0a0a;overflow:hidden;transition:opacity .3s}
-button.thumb:hover{opacity:.8}button.thumb:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.gal{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;scroll-snap-align:start}
+[data-open]{cursor:pointer}[data-open]:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.art.shot{pointer-events:none}
+.nav{all:unset;position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;display:grid;place-items:center;background:rgba(0,0,0,.65);color:#fff;font-size:12px;cursor:pointer;opacity:0;transition:opacity .3s}
+.nav.prev{left:6px}.nav.next{right:6px}
+.thumb:hover .nav,.nav:focus-visible{opacity:1}.nav:focus-visible{outline:1px solid var(--accent)}
+@media(hover:none){.nav{opacity:1}}
+.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;display:flex;gap:5px;padding:4px 6px;border-radius:8px;background:rgba(0,0,0,.55);pointer-events:none}
+.dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4)}.dots i.on{background:#fff}
 .pick{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.82);border-radius:2px}
 .thumbwrap.open .pick{display:flex}
 .pick small{font-size:11px;color:var(--muted);margin-bottom:4px}
@@ -78,7 +87,7 @@ button.thumb:hover{opacity:.8}button.thumb:focus-visible{outline:1px solid var(-
  .about .work{display:block}
  .about .long{display:none}
 }
-@media(prefers-reduced-motion:reduce){.thumb,.act,.about a,.tags button{transition:none}}
+@media(prefers-reduced-motion:reduce){.nav,.act,.about a,.tags button{transition:none}}
 </style>
 </head>
 <body>
@@ -90,7 +99,7 @@ button.thumb:hover{opacity:.8}button.thumb:focus-visible{outline:1px solid var(-
       <path d="M14.5 11.5v17M14.5 21.5 25 11.5M18.6 17.6 25.5 28.5"/>
       <circle cx="28" cy="20" r="1.4" fill="#fff" stroke="none"/>
     </svg>
-    <div><b>Kojo Boateng-Sarpong</b><small>Full-stack developer</small></div>
+    <div><b>Kwadwo Frimpong Boateng Sarpong</b><small>Full-stack developer</small></div>
   </header>
 
   <div class="counter glow" id="count" title="Projects shown">05</div>
@@ -132,8 +141,8 @@ button.thumb:hover{opacity:.8}button.thumb:focus-visible{outline:1px solid var(-
       <a href="https://github.com/NKojo3914" target="_blank" rel="noopener">GitHub -&gt; NKojo3914</a>
       <a href="https://kbc-construction.netlify.app/" target="_blank" rel="noopener">Live work -&gt; KBC Construction</a>
       <a href="mailto:boatengsarpongkwadwo@gmail.com">Mail -&gt; boatengsarpongkwadwo@gmail.com</a>
-      <a href="https://www.linkedin.com/in/kwadwo-boateng-sarpong-96b2b039a" target="_blank" rel="noopener">LinkedIn -&gt; Kwadwo Boateng-Sarpong</a>
-      <a href="cv.pdf" download="Kwadwo-Boateng-Sarpong-CV.pdf" class="cv">Download CV -&gt; PDF</a>
+      <a href="https://www.linkedin.com/in/kwadwo-boateng-sarpong-96b2b039a" target="_blank" rel="noopener">LinkedIn -&gt; Kwadwo Frimpong Boateng Sarpong</a>
+      <a href="cv.pdf" download="Kwadwo-Frimpong-Boateng-Sarpong-CV.pdf" class="cv">Download CV -&gt; PDF</a>
     </section>
   </main>
 </div>
@@ -144,17 +153,18 @@ button.thumb:hover{opacity:.8}button.thumb:focus-visible{outline:1px solid var(-
 const TAGS = ['All','Full-stack','React','Next.js','TypeScript','PHP','SQL','AI','Client','Cloud'];
 const PROJECTS = [
   {name:'QuickShop', l:'QuickShop\nEscrow marketplace', r:'React · Express\nLive (test mode)', status:'Live',
-   note:'Latest: signed bot webhooks, server-side pricing, rate-limited logins, atomic escrow and security tests.', img:'img/quickshop.jpg', c:'#aa88ff', gx:'75%', gy:'25%',
+   note:'Latest: signed bot webhooks, server-side pricing, rate-limited logins, atomic escrow and security tests.', shots:[['quickshop-home.jpg','Home page and search'],['quickshop-store.jpg','A seller storefront'],['quickshop.jpg','Seller dashboard']], c:'#aa88ff', gx:'75%', gy:'25%',
    code:'https://github.com/NKojo3914/QuickShop',
    live:'https://quickshopgh.netlify.app/',
    tags:['Full-stack','React','TypeScript','SQL','AI']},
   {name:'ShopWura POS', l:'ShopWura POS\nMulti-branch retail', r:'PHP · MySQL\nLive', status:'Live',
-   note:'Latest: businesses and branches, owner/manager/cashier roles, Ghana VAT, NHIL and GETFund, security audit.', img:'img/pos.jpg', c:'#7fb7ff', gx:'20%', gy:'70%',
+   note:'Latest: businesses and branches, owner/manager/cashier roles, Ghana VAT, NHIL and GETFund, security audit.', shots:[['shopwura-signin.jpg','ShopWura sign-in'],['pos.jpg','Sales dashboard']], c:'#7fb7ff', gx:'20%', gy:'70%',
    live:'https://shopwura.site.je/', codePrivate:true, tags:['Full-stack','PHP','SQL','Client']},
-  {name:'Energy Monitor', l:'Energy Monitor\nUsage dashboard', r:'Next.js · Express\nDeploying', status:'Full-stack',
+  {name:'Energy Monitor', l:'Energy Monitor\nUsage dashboard', r:'Next.js · Express\nLive', status:'Live',
    note:'Latest: now full-stack with accounts, per-user devices and readings, goals, and a Postgres API.', c:'#8affc8', gx:'85%', gy:'80%',
-   code:'https://github.com/NKojo3914/Energy-Consumption-Monitor', tags:['Full-stack','React','Next.js','TypeScript','SQL']},
-  {name:'KBC Construction', l:'KBC Construction\nClient website', r:'Next.js · Netlify\nLive', status:'Live', img:'img/kbc.jpg', c:'#ffb070', gx:'30%', gy:'20%',
+   live:'https://energy-consumption-monitor.vercel.app/', code:'https://github.com/NKojo3914/Energy-Consumption-Monitor',
+   shots:[['energy-signin.jpg','Sign-in'],['energy-register.jpg','Create an account']], tags:['Full-stack','React','Next.js','TypeScript','SQL']},
+  {name:'KBC Construction', l:'KBC Construction\nClient website', r:'Next.js · Netlify\nLive', status:'Live', shots:[['kbc-hero.jpg','Home page'],['kbc-services.jpg','Services'],['kbc-projects.jpg','Featured projects'],['kbc-about.jpg','About the company']], c:'#ffb070', gx:'30%', gy:'20%',
    live:'https://kbc-construction.netlify.app/', code:'https://github.com/NKojo3914/kbc-construction', tags:['React','Next.js','TypeScript','Client']},
   {name:'AWS re/Start', l:'AWS re/Start\nStatic site', r:'HTML · AWS\nDone', status:'Done', c:'#ffd36e', gx:'60%', gy:'60%',
    code:'https://github.com/NKojo3914/aws-restart-static-site', tags:['Cloud']},
@@ -170,26 +180,39 @@ list.innerHTML = PROJECTS.map((p,i) => {
   const acts = [p.live ? `<a class="act"${ext(p.live)}>Live app -&gt;</a>` : (p.code && p.demoSoon ? `<span class="act off">Live app -&gt; soon</span>` : ''),
                 p.code ? `<a class="act"${ext(p.code)}>Code -&gt;</a>` : (p.codePrivate ? `<span class="act off">Code -&gt; private</span>` : '')].filter(Boolean).join('');
   // clicking the picture asks which one to open instead of jumping straight to a link
-  const tag = acts ? 'button' : 'div';
-  const attrs = acts ? ` type="button" aria-expanded="false" aria-label="Open ${esc(p.name)}: choose live app or code"` : '';
+  const open = acts ? ` role="button" tabindex="0" data-open aria-expanded="false" aria-label="Open ${esc(p.name)}: choose live app or code"` : '';
+  const badges = `<div class="art shot"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em></div>`;
+  const shots = p.shots || [];
   const art = p.soon
     ? `<div class="art soon"><u>Slot 06</u><i>In progress</i></div>`
-    : p.img
-    ? `<img src="${esc(p.img)}" alt="${esc(p.name)} screenshot" width="960" height="480" loading="lazy" decoding="async"><div class="art shot"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em></div>`
+    : shots.length
+    ? `<div class="gal"${open}>${shots.map(([f,a]) => `<img src="img/${esc(f)}" alt="${esc(p.name)}: ${esc(a)}" width="960" height="480" loading="lazy" decoding="async">`).join('')}</div>`
+      + (shots.length > 1 ? `<button type="button" class="nav prev" aria-label="Previous screenshot">&lt;</button><button type="button" class="nav next" aria-label="Next screenshot">&gt;</button><div class="dots">${shots.map((_,k) => `<i class="${k?'':'on'}"></i>`).join('')}</div>` : '')
+      + badges
     : `<div class="art" style="--c:${p.c};--gx:${p.gx};--gy:${p.gy}"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em><i>${esc(p.name)}</i></div>`;
-  return `<div class="card" data-i="${i}"><div class="thumbwrap"><${tag} class="thumb"${attrs}>${art}</${tag}>${acts ? `<div class="pick"><small>Open ${esc(p.name)}</small>${acts}</div>` : ''}</div><div class="meta"><div>${esc(p.l)}</div><div>${esc(p.r)}</div></div>${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}</div>`;
+  const wrapOpen = !shots.length && !p.soon && acts ? open : '';
+  return `<div class="card" data-i="${i}"><div class="thumbwrap"><div class="thumb"${wrapOpen}>${art}</div>${acts ? `<div class="pick"><small>Open ${esc(p.name)}</small>${acts}</div>` : ''}</div><div class="meta"><div>${esc(p.l)}</div><div>${esc(p.r)}</div></div>${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}</div>`;
 }).join('');
 
 document.getElementById('worklinks').innerHTML = PROJECTS.filter(p => !p.soon).map(p =>
   p.href ? `<a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.name)} -&gt; ${esc(p.status)}</a>`
          : `<span class="todo">${esc(p.name)} -&gt; ${esc(p.status)}</span>`).join('');
 
+const closeAll = keep => { for (const w of list.querySelectorAll('.thumbwrap.open')) if (w !== keep) { w.classList.remove('open'); w.querySelector('[data-open]')?.setAttribute('aria-expanded', 'false'); } };
+const toggle = t => { const w = t.closest('.thumbwrap'); closeAll(w); const on = w.classList.toggle('open'); t.setAttribute('aria-expanded', on); if (on) w.querySelector('.pick a')?.focus(); };
 list.addEventListener('click', e => {
-  const t = e.target.closest('button.thumb');
-  for (const w of list.querySelectorAll('.thumbwrap.open')) if (!t || w !== t.parentNode) { w.classList.remove('open'); w.firstChild.setAttribute('aria-expanded', 'false'); }
-  if (t) { const w = t.parentNode, on = w.classList.toggle('open'); t.setAttribute('aria-expanded', on); if (on) w.querySelector('.pick a')?.focus(); }
+  const nav = e.target.closest('.nav');
+  if (nav) { const g = nav.parentNode.querySelector('.gal'); g.scrollBy({left: (nav.classList.contains('next') ? 1 : -1) * g.clientWidth, behavior: 'smooth'}); return; }
+  const t = e.target.closest('[data-open]');
+  if (t) toggle(t); else closeAll();
 });
-addEventListener('keydown', e => { if (e.key === 'Escape') for (const w of list.querySelectorAll('.thumbwrap.open')) { w.classList.remove('open'); w.firstChild.setAttribute('aria-expanded', 'false'); } });
+list.addEventListener('keydown', e => { const t = e.target.closest('[data-open]'); if (t && e.target === t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(t); } });
+// keep the dots in step with the screenshot in view
+for (const g of list.querySelectorAll('.gal')) g.addEventListener('scroll', () => {
+  const k = Math.round(g.scrollLeft / g.clientWidth);
+  g.parentNode.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', j === k));
+}, {passive: true});
+addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 document.addEventListener('click', e => { if (!e.target.closest('.thumbwrap')) for (const w of list.querySelectorAll('.thumbwrap.open')) w.classList.remove('open'); });
 
 const tagsEl = document.getElementById('tags');
