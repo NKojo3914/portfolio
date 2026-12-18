@@ -54,6 +54,7 @@ button.thumb:hover{opacity:.8}button.thumb:focus-visible{outline:1px solid var(-
 .art.soon{background:#050505;border:1px dashed #333}
 .art.soon i{color:var(--muted)}
 .meta{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:12px}
+.note{margin:8px 0 0;font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0}
 .meta div{white-space:pre-line;color:#fff}
 .meta div+div{color:var(--muted);text-align:right}
 .about{position:absolute;right:90px;top:50%;transform:translateY(-50%);width:380px;max-height:calc(100% - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#333 transparent;pointer-events:auto}
@@ -101,7 +102,7 @@ button.thumb:hover{opacity:.8}button.thumb:focus-visible{outline:1px solid var(-
   <main class="about glow">
     <section>
       <h2>[about]</h2>
-      <p>Full-stack developer and KNUST computer science graduate in Kumasi, Ghana. I build practical, database-driven software for real businesses, from a marketplace with escrow payments and an AI assistant to a POS system in testing at a live shop.</p>
+      <p>Full-stack developer and KNUST computer science graduate in Kumasi, Ghana. I build practical, database-driven software for real businesses, from a marketplace with escrow payments and an AI assistant to ShopWura, a multi-branch point-of-sale system now live.</p>
       <p class="long">A year of IT support at Komfo Anokye Teaching Hospital taught me to build for the people who use it every day. Open to junior developer roles and freelance builds.</p>
     </section>
     <section class="long">
@@ -142,14 +143,17 @@ button.thumb:hover{opacity:.8}button.thumb:focus-visible{outline:1px solid var(-
 // ---------- Content ----------
 const TAGS = ['All','Full-stack','React','Next.js','TypeScript','PHP','SQL','AI','Client','Cloud'];
 const PROJECTS = [
-  {name:'QuickShop', l:'QuickShop\nEscrow marketplace', r:'React · Express\nLive (test mode)', status:'Live', img:'img/quickshop.jpg', c:'#aa88ff', gx:'75%', gy:'25%',
+  {name:'QuickShop', l:'QuickShop\nEscrow marketplace', r:'React · Express\nLive (test mode)', status:'Live',
+   note:'Latest: signed bot webhooks, server-side pricing, rate-limited logins, atomic escrow and security tests.', img:'img/quickshop.jpg', c:'#aa88ff', gx:'75%', gy:'25%',
    code:'https://github.com/NKojo3914/QuickShop',
    live:'https://quickshopgh.netlify.app/',
    tags:['Full-stack','React','TypeScript','SQL','AI']},
-  {name:'POS & Inventory', l:'POS & Inventory\nRetail system', r:'PHP · MySQL\nIn testing at a shop', status:'In testing', img:'img/pos.jpg', c:'#7fb7ff', gx:'20%', gy:'70%',
+  {name:'ShopWura POS', l:'ShopWura POS\nMulti-branch retail', r:'PHP · MySQL\nLive', status:'Live',
+   note:'Latest: businesses and branches, owner/manager/cashier roles, Ghana VAT, NHIL and GETFund, security audit.', img:'img/pos.jpg', c:'#7fb7ff', gx:'20%', gy:'70%',
    live:'https://shopwura.site.je/', codePrivate:true, tags:['Full-stack','PHP','SQL','Client']},
-  {name:'Energy Monitor', l:'Energy Monitor\nUsage dashboard', r:'Next.js · Recharts\nPrototype', status:'Prototype', c:'#8affc8', gx:'85%', gy:'80%',
-   code:'https://github.com/NKojo3914/Energy-Consumption-Monitor', tags:['React','Next.js','TypeScript']},
+  {name:'Energy Monitor', l:'Energy Monitor\nUsage dashboard', r:'Next.js · Express\nDeploying', status:'Full-stack',
+   note:'Latest: now full-stack with accounts, per-user devices and readings, goals, and a Postgres API.', c:'#8affc8', gx:'85%', gy:'80%',
+   code:'https://github.com/NKojo3914/Energy-Consumption-Monitor', tags:['Full-stack','React','Next.js','TypeScript','SQL']},
   {name:'KBC Construction', l:'KBC Construction\nClient website', r:'Next.js · Netlify\nLive', status:'Live', img:'img/kbc.jpg', c:'#ffb070', gx:'30%', gy:'20%',
    live:'https://kbc-construction.netlify.app/', code:'https://github.com/NKojo3914/kbc-construction', tags:['React','Next.js','TypeScript','Client']},
   {name:'AWS re/Start', l:'AWS re/Start\nStatic site', r:'HTML · AWS\nDone', status:'Done', c:'#ffd36e', gx:'60%', gy:'60%',
@@ -173,7 +177,7 @@ list.innerHTML = PROJECTS.map((p,i) => {
     : p.img
     ? `<img src="${esc(p.img)}" alt="${esc(p.name)} screenshot" width="960" height="480" loading="lazy" decoding="async"><div class="art shot"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em></div>`
     : `<div class="art" style="--c:${p.c};--gx:${p.gx};--gy:${p.gy}"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em><i>${esc(p.name)}</i></div>`;
-  return `<div class="card" data-i="${i}"><div class="thumbwrap"><${tag} class="thumb"${attrs}>${art}</${tag}>${acts ? `<div class="pick"><small>Open ${esc(p.name)}</small>${acts}</div>` : ''}</div><div class="meta"><div>${esc(p.l)}</div><div>${esc(p.r)}</div></div></div>`;
+  return `<div class="card" data-i="${i}"><div class="thumbwrap"><${tag} class="thumb"${attrs}>${art}</${tag}>${acts ? `<div class="pick"><small>Open ${esc(p.name)}</small>${acts}</div>` : ''}</div><div class="meta"><div>${esc(p.l)}</div><div>${esc(p.r)}</div></div>${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}</div>`;
 }).join('');
 
 document.getElementById('worklinks').innerHTML = PROJECTS.filter(p => !p.soon).map(p =>
