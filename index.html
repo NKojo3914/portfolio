@@ -76,6 +76,11 @@ a{color:inherit}
 .art.shot u{left:12px;top:12px;color:#fff;background:rgba(0,0,0,.6);padding:3px 6px}
 .art.soon{background:#050505;border:1px dashed #333}
 .art.soon i{color:var(--muted)}
+.art.book{display:block;color:#fff;text-decoration:none;transition:border-color .3s}
+.art.book b{position:absolute;left:14px;bottom:14px;font-weight:400;font-size:20px;line-height:1.15}
+.art.book .act{position:absolute;right:12px;bottom:12px}
+.art.book:hover,.art.book:focus-visible{border-color:#e6e6e6;outline:none}
+.art.book:hover .act,.art.book:focus-visible .act{background:#e6e6e6;color:#000}
 .meta{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:12px}
 .note{margin:8px 0 0;font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0}
 .meta div{white-space:pre-line;color:#fff}
@@ -188,12 +193,15 @@ const PROJECTS = [
    live:'https://kbc-construction.netlify.app/', code:'https://github.com/NKojo3914/kbc-construction', tags:['React','Next.js','TypeScript','Client']},
   {name:'AWS re/Start', l:'AWS re/Start\nStatic site', r:'HTML · AWS\nDone', status:'Done', c:'#ffd36e', gx:'60%', gy:'60%',
    code:'https://github.com/NKojo3914/aws-restart-static-site', tags:['Cloud']},
-  {name:'Next project', l:'Next project\nIn progress', r:'To come\nSoon', status:'', soon:true, tags:[]}
+  {name:'Your project', l:'Your project\nCould be next', r:'Websites · Web apps\nOpen for work', status:'Open', soon:true, tags:[],
+   note:'Need a website, store or business system? Tell me what you need, your budget and timeline.'}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const list = document.getElementById('list');
 // each card offers its own choices (Live app and/or Code); the picture opens the live app when there is one
+// the last card invites clients to book: it opens an email with a short brief to fill in
+const BOOK = 'mailto:boatengsarpongkwadwo@gmail.com?subject=' + encodeURIComponent('Project enquiry') + '&body=' + encodeURIComponent('Hi Kwadwo,\n\nWhat I need built:\n\nBudget:\n\nTimeline:\n\nAnything else:\n');
 const ext = u => ` href="${esc(u)}" target="_blank" rel="noopener"`;
 list.innerHTML = PROJECTS.map((p,i) => {
   p.href = p.live || p.code || '';
@@ -204,7 +212,7 @@ list.innerHTML = PROJECTS.map((p,i) => {
   const badges = `<div class="art shot"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em></div>`;
   const shots = p.shots || [];
   const art = p.soon
-    ? `<div class="art soon"><u>Slot 06</u><i>In progress</i></div>`
+    ? `<a class="art soon book" href="${esc(BOOK)}" aria-label="Book Kwadwo for your project by email"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em><b>Your project<br>could be next</b><span class="act">Book me -&gt;</span></a>`
     : shots.length
     ? `<div class="gal"${open}>${shots.map(([f,a]) => `<img src="img/${esc(f)}" alt="${esc(p.name)}: ${esc(a)}" width="960" height="480" loading="lazy" decoding="async">`).join('')}</div>`
       + (shots.length > 1 ? `<button type="button" class="nav prev" aria-label="Previous screenshot">&lt;</button><button type="button" class="nav next" aria-label="Next screenshot">&gt;</button><div class="dots">${shots.map((_,k) => `<i class="${k?'':'on'}"></i>`).join('')}</div>` : '')
@@ -217,7 +225,8 @@ list.innerHTML = PROJECTS.map((p,i) => {
 
 document.getElementById('worklinks').innerHTML = PROJECTS.filter(p => !p.soon).map(p =>
   p.href ? `<a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.name)} -&gt; ${esc(p.status)}</a>`
-         : `<span class="todo">${esc(p.name)} -&gt; ${esc(p.status)}</span>`).join('');
+         : `<span class="todo">${esc(p.name)} -&gt; ${esc(p.status)}</span>`).join('')
+  + `<a href="${esc(BOOK)}">Your project could be next -&gt; Book me</a>`;
 
 const closeAll = keep => { for (const w of list.querySelectorAll('.thumbwrap.open')) if (w !== keep) { w.classList.remove('open'); w.querySelector('[data-open]')?.setAttribute('aria-expanded', 'false'); } };
 const toggle = t => { const w = t.closest('.thumbwrap'); closeAll(w); const on = w.classList.toggle('open'); t.setAttribute('aria-expanded', on); if (on) w.querySelector('.pick a')?.focus(); };
@@ -281,7 +290,7 @@ const filter = t => {
   let n = 0;
   for (const el of list.children) {
     const p = PROJECTS[el.dataset.i];
-    const show = t === 'All' || p.tags.includes(t);
+    const show = t === 'All' || p.soon || p.tags.includes(t);
     el.hidden = !show;
     if (show && !p.soon) n++;
   }
