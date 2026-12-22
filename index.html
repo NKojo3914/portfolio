@@ -130,6 +130,16 @@ a{color:inherit}
 .about .todo{display:block;margin:4px 0;color:var(--muted)}
 .about a.cv{display:inline-block;margin-top:10px;padding:5px 9px;background:#e6e6e6;color:#000;text-decoration:none}
 .about a[href^="mailto"]{overflow-wrap:anywhere}
+.about .sv{list-style:none}
+.about .sv li{border-top:1px solid var(--line);padding:12px 0}
+.about .sv-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.about .sv-top b{font-weight:400;color:#fff}
+.about .sv-top span{color:var(--accent);white-space:nowrap}
+.about .sv p{margin:6px 0 10px;text-align:left;text-transform:none;letter-spacing:0;color:#bdbdbd}
+.about .sv em{font-style:normal;color:var(--muted)}
+.about .sv a.act{display:inline-block;margin:0;text-decoration:none}
+.about .sv a.act:hover{opacity:1}
+.about .sv-care{border-top:1px solid var(--line);padding-top:12px;text-align:left;text-transform:none;letter-spacing:0;color:var(--muted)}
 .about .work{display:none}
 @media(max-width:1100px){.about{right:24px;width:320px}}
 @media(max-width:760px){
@@ -163,6 +173,15 @@ a{color:inherit}
       <h2>[about]</h2>
       <p>Full-stack developer and KNUST computer science graduate in Kumasi, Ghana. I build practical, database-driven software for real businesses, from a marketplace with escrow payments and an AI assistant to ShopWura, a multi-branch point-of-sale system now live.</p>
       <p class="long">A year of IT support at Komfo Anokye Teaching Hospital taught me to build for the people who use it every day. Open to junior developer roles and freelance builds.</p>
+    </section>
+    <section class="services">
+      <h2>[services]</h2>
+      <ul class="sv">
+        <li><div class="sv-top"><b>Business website</b><span>from GHS 2,500</span></div><p>Up to 5 pages, works on phones, WhatsApp and contact buttons, found on Google. Live in 1-2 weeks. <em>Like KBC Construction.</em></p><a href="#book" class="act" data-book data-service="Business website (from GHS 2,500)">Book this -&gt;</a></li>
+        <li><div class="sv-top"><b>Online store</b><span>from GHS 5,000</span></div><p>Products, cart, Paystack and MoMo payments, and an orders dashboard. <em>Like QuickShop.</em></p><a href="#book" class="act" data-book data-service="Online store (from GHS 5,000)">Book this -&gt;</a></li>
+        <li><div class="sv-top"><b>Business system</b><span>from GHS 10,000</span></div><p>Custom POS, inventory, sales or tracking tools, with logins, roles and reports. <em>Like ShopWura and NeoEnergy.</em></p><a href="#book" class="act" data-book data-service="Business system (from GHS 10,000)">Book this -&gt;</a></li>
+      </ul>
+      <p class="sv-care">Monthly care: GHS 300/month for hosting, updates, backups and small edits.</p>
     </section>
     <section class="long">
       <h2>[skills]</h2>
@@ -336,7 +355,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.thumbwrap')) f
 // booking form: posts to Netlify Forms, which keeps submissions and can email them
 const bk = document.getElementById('bk'), bkForm = document.getElementById('bk-form'), bkMsg = document.getElementById('bk-msg');
 let bkFrom = null;
-const bkOpen = from => { bkFrom = from; bk.hidden = false; bkMsg.textContent = ''; bkForm.querySelector('input[name=name]').focus(); };
+const bkOpen = from => { bkFrom = from; bk.hidden = false; bkMsg.textContent = ''; const sv = from?.dataset?.service, ta = bkForm.querySelector('textarea[name=project]'); if (sv && !ta.value.trim()) ta.value = 'Service: ' + sv + '\n\n'; bkForm.querySelector('input[name=name]').focus(); };
 const bkClose = () => { if (bk.hidden) return; bk.hidden = true; if (location.hash === '#book') history.replaceState(null, '', location.pathname + location.search); bkFrom?.focus(); };
 document.addEventListener('click', e => { const a = e.target.closest('[data-book]'); if (a) { e.preventDefault(); bkOpen(a); } });
 document.getElementById('bk-close').onclick = bkClose;
