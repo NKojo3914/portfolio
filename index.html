@@ -54,6 +54,24 @@ a{color:inherit}
 .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px}
 .lb-stage img{max-width:calc(100% - 120px);max-height:100%;object-fit:contain;border-radius:2px;background:#0a0a0a}
 .lb .lb-nav{padding:14px 12px;font-size:14px}
+.bk{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(5,5,5,.92);padding:20px;overflow-y:auto}
+.bk[hidden]{display:none}
+.bk form{width:100%;max-width:460px;background:#0a0a0a;border:1px solid #2a2a2a;padding:22px;display:flex;flex-direction:column;gap:12px;font-size:12px;margin:auto}
+.bk h2{margin:0;font-size:14px;font-weight:400;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.bk p{margin:0;color:var(--muted);text-transform:none;letter-spacing:0}
+.bk label{display:flex;flex-direction:column;gap:5px;color:var(--muted)}
+.bk input,.bk textarea{font:inherit;text-transform:none;letter-spacing:0;color:#fff;background:#050505;border:1px solid #333;border-radius:0;padding:9px 10px}
+.bk textarea{min-height:96px;resize:vertical}
+.bk input:focus,.bk textarea:focus{outline:none;border-color:#e6e6e6}
+.bk .row{display:flex;gap:10px}.bk .row label{flex:1}
+.bk button{all:unset;cursor:pointer;background:var(--chip);color:#fff;padding:9px 12px;font-size:11px;text-align:center}
+.bk button:hover,.bk button:focus-visible{background:#e6e6e6;color:#000;outline:none}
+.bk button[type=submit]{background:#e6e6e6;color:#000}
+.bk button[type=submit]:hover{background:#fff}
+.bk .hp{position:absolute;left:-9999px}
+.bk #bk-msg{min-height:1em;color:#fff;text-transform:none;letter-spacing:0}
+.bk a{color:#fff;text-transform:none;letter-spacing:0}
+@media(max-width:760px){.bk .row{flex-direction:column}}
 @media(max-width:760px){.lb{padding:12px}.lb-stage{gap:0}.lb-stage img{max-width:100%}.lb .lb-nav{position:absolute;top:50%;padding:12px 10px;background:rgba(0,0,0,.6)}#lb-prev{left:12px}#lb-next{right:12px}}
 .pick{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.82);border-radius:2px}
 .thumbwrap.open .pick{display:flex}
@@ -172,6 +190,27 @@ a{color:inherit}
   <div class="lb-bottom"><span id="lb-cap"></span><span id="lb-acts"></span></div>
 </div>
 
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bk-title" hidden>
+  <form name="booking" method="POST" data-netlify="true" netlify-honeypot="company" id="bk-form">
+    <input type="hidden" name="form-name" value="booking">
+    <h2><span id="bk-title">Book me for your project</span><button type="button" id="bk-close" title="Close (Esc)">Close x</button></h2>
+    <p>Tell me what you need. I'll reply by email.</p>
+    <label class="hp">Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label>
+    <div class="row">
+      <label>Name <input name="name" required autocomplete="name" maxlength="100"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email" maxlength="200"></label>
+    </div>
+    <label>What do you need built? <textarea name="project" required maxlength="3000" placeholder="A website, online store, business system..."></textarea></label>
+    <div class="row">
+      <label>Budget (optional) <input name="budget" maxlength="100"></label>
+      <label>Timeline (optional) <input name="timeline" maxlength="100"></label>
+    </div>
+    <button type="submit">Send request -&gt;</button>
+    <p id="bk-msg" role="status" aria-live="polite"></p>
+    <p>Prefer email? Write to <a href="mailto:boatengsarpongkwadwo@gmail.com">boatengsarpongkwadwo@gmail.com</a></p>
+  </form>
+</div>
+
 <script>
 {
 // ---------- Content ----------
@@ -200,8 +239,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 const list = document.getElementById('list');
 // each card offers its own choices (Live app and/or Code); the picture opens the live app when there is one
-// the last card invites clients to book: it opens an email with a short brief to fill in
-const BOOK = 'mailto:boatengsarpongkwadwo@gmail.com?subject=' + encodeURIComponent('Project enquiry') + '&body=' + encodeURIComponent('Hi Kwadwo,\n\nWhat I need built:\n\nBudget:\n\nTimeline:\n\nAnything else:\n');
+// the last card invites clients to book: it opens the booking form
+const BOOK = '#book';
 const ext = u => ` href="${esc(u)}" target="_blank" rel="noopener"`;
 list.innerHTML = PROJECTS.map((p,i) => {
   p.href = p.live || p.code || '';
@@ -212,7 +251,7 @@ list.innerHTML = PROJECTS.map((p,i) => {
   const badges = `<div class="art shot"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em></div>`;
   const shots = p.shots || [];
   const art = p.soon
-    ? `<a class="art soon book" href="${esc(BOOK)}" aria-label="Book Kwadwo for your project by email"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em><b>Your project<br>could be next</b><span class="act">Book me -&gt;</span></a>`
+    ? `<a class="art soon book" href="${esc(BOOK)}" data-book aria-label="Book Kwadwo for your project"><u>${String(i+1).padStart(2,'0')}</u><em>${esc(p.status)}</em><b>Your project<br>could be next</b><span class="act">Book me -&gt;</span></a>`
     : shots.length
     ? `<div class="gal"${open}>${shots.map(([f,a]) => `<img src="img/${esc(f)}" alt="${esc(p.name)}: ${esc(a)}" width="960" height="480" loading="lazy" decoding="async">`).join('')}</div>`
       + (shots.length > 1 ? `<button type="button" class="nav prev" aria-label="Previous screenshot">&lt;</button><button type="button" class="nav next" aria-label="Next screenshot">&gt;</button><div class="dots">${shots.map((_,k) => `<i class="${k?'':'on'}"></i>`).join('')}</div>` : '')
@@ -226,7 +265,7 @@ list.innerHTML = PROJECTS.map((p,i) => {
 document.getElementById('worklinks').innerHTML = PROJECTS.filter(p => !p.soon).map(p =>
   p.href ? `<a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.name)} -&gt; ${esc(p.status)}</a>`
          : `<span class="todo">${esc(p.name)} -&gt; ${esc(p.status)}</span>`).join('')
-  + `<a href="${esc(BOOK)}">Your project could be next -&gt; Book me</a>`;
+  + `<a href="${esc(BOOK)}" data-book>Your project could be next -&gt; Book me</a>`;
 
 const closeAll = keep => { for (const w of list.querySelectorAll('.thumbwrap.open')) if (w !== keep) { w.classList.remove('open'); w.querySelector('[data-open]')?.setAttribute('aria-expanded', 'false'); } };
 const toggle = t => { const w = t.closest('.thumbwrap'); closeAll(w); const on = w.classList.toggle('open'); t.setAttribute('aria-expanded', on); if (on) w.querySelector('.pick a')?.focus(); };
@@ -280,8 +319,32 @@ for (const g of list.querySelectorAll('.gal')) g.addEventListener('scroll', () =
   const k = Math.round(g.scrollLeft / g.clientWidth);
   g.parentNode.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', j === k));
 }, {passive: true});
-addEventListener('keydown', e => { if (e.key === 'Escape') { lbClose(); closeAll(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { lbClose(); bkClose(); closeAll(); } });
 document.addEventListener('click', e => { if (!e.target.closest('.thumbwrap')) for (const w of list.querySelectorAll('.thumbwrap.open')) w.classList.remove('open'); });
+
+// booking form: posts to Netlify Forms, which keeps submissions and can email them
+const bk = document.getElementById('bk'), bkForm = document.getElementById('bk-form'), bkMsg = document.getElementById('bk-msg');
+let bkFrom = null;
+const bkOpen = from => { bkFrom = from; bk.hidden = false; bkMsg.textContent = ''; bkForm.querySelector('input[name=name]').focus(); };
+const bkClose = () => { if (bk.hidden) return; bk.hidden = true; if (location.hash === '#book') history.replaceState(null, '', location.pathname + location.search); bkFrom?.focus(); };
+document.addEventListener('click', e => { const a = e.target.closest('[data-book]'); if (a) { e.preventDefault(); bkOpen(a); } });
+document.getElementById('bk-close').onclick = bkClose;
+bk.addEventListener('click', e => { if (e.target === bk) bkClose(); });
+bk.addEventListener('keydown', e => {
+  if (e.key === 'Escape') bkClose();
+  else if (e.key === 'Tab') { const f = [...bk.querySelectorAll('input:not([type=hidden]):not([tabindex="-1"]),textarea,button,a')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length-1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+});
+bkForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = bkForm.querySelector('[type=submit]'); btn.disabled = true; bkMsg.textContent = 'Sending...';
+  try {
+    const r = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(bkForm)).toString()});
+    if (!r.ok) throw new Error(r.status);
+    bkForm.reset(); bkMsg.textContent = "Thanks, your request was sent. I'll get back to you by email.";
+  } catch { bkMsg.textContent = "Sorry, that didn't send. Please email me at the address below."; }
+  btn.disabled = false;
+});
+if (location.hash === '#book') bkOpen(null);
 
 const tagsEl = document.getElementById('tags');
 tagsEl.innerHTML = TAGS.map((t,i) => `<button type="button" data-t="${esc(t)}" class="${i?'':'on'}" aria-pressed="${i?'false':'true'}">${esc(t)}</button>`).join('');
